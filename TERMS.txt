@@ -1,0 +1,24 @@
+SOLIDRY - FREE BETA: TERMS OF USE AND PRIVACY
+
+Terms
+1. You may install and use this beta version free of charge, for private and business work.
+2. What you design with it is yours.
+3. This is a test version. It comes without any warranty: it may contain faults, and the shapes or files it makes may be
+   wrong. Save your work often and check important parts before you make or rely on them. As far as the law allows, the
+   makers of Solidry are not liable for damage caused by using it. Rights that the law gives you and that cannot be
+   excluded stay untouched.
+4. Please do not sell the program or pass on changed copies of it. Share the official download page instead. This does
+   not limit the rights you have under the licences of the open-source components (see THIRD-PARTY.txt).
+5. Later versions may cost money. This beta version stays free.
+
+Privacy
+1. Solidry has no user accounts, no advertising and no usage tracking. Your models stay on your computer.
+2. Checking for updates: the program asks GitHub whether there is a newer version. GitHub sees your IP address, as with
+   any website. You can switch this off in the settings.
+3. The AI chat is optional. If you sign in and use it, your messages, the sizes of your model and, with some models,
+   pictures of it are sent to the service you choose (OpenRouter and the AI company behind the model, or GitHub Copilot).
+   Their own terms and privacy rules apply. The makers of Solidry do not receive any of it.
+4. Bug reports: nothing is sent by itself. You see the text and decide whether to post it on our Discord server, where
+   other people can read it.
+
+Questions: https://discord.gg/2KPcu8QmKd
