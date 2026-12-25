@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny" width="256" height="256" viewBox="0 0 64 64">
+  <!-- Nyomtatott rétegekből álló kocka, a tetején furattal -->
+  <path d="M8 18 L32 31.8 L32 37.58 L8 23.77 Z" fill="#FF8A4C"/>
+  <path d="M56 18 L32 31.8 L32 37.58 L56 23.77 Z" fill="#D9561F"/>
+  <path d="M8 25.27 L32 39.08 L32 44.85 L8 31.05 Z" fill="#FB7C3E"/>
+  <path d="M56 25.27 L32 39.08 L32 44.85 L56 31.05 Z" fill="#CD4D1A"/>
+  <path d="M8 32.55 L32 46.35 L32 52.12 L8 38.33 Z" fill="#ED6128"/>
+  <path d="M56 32.55 L32 46.35 L32 52.12 L56 38.33 Z" fill="#B33C11"/>
+  <path d="M8 39.83 L32 53.62 L32 59.4 L8 45.6 Z" fill="#E35520"/>
+  <path d="M56 39.83 L32 53.62 L32 59.4 L56 45.6 Z" fill="#A6350E"/>
+  <path d="M32 4.2 L56 18 L32 31.8 L8 18 Z" fill="#FFB87C"/>
+  <ellipse cx="32" cy="18" rx="8.6" ry="4.95" fill="#8A2C0B"/>
+  <path d="M23.4 18 A8.6 4.95 0 0 1 40.6 18 A8.6 2.6 0 0 0 23.4 18 Z" fill="#C9501D"/>
+</svg>
