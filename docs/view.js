@@ -154,22 +154,22 @@ class View {
     const R = s.radius * 1.12, mid = s.mid || [0, 0, 0], light = (d, u) => M.mul(M.ortho(R, 0, R * 4), M.look([0, 1, 2].map(i => mid[i] + d[i] * R * 2), mid, u));
     const key = light(norm([.55, -.62, .78]), [0, 0, 1]), top = light([0, 0, 1], [0, 1, 0]), clip = s.clip || [0, 0, 1, 1e9], model = s.model;
     const put = (P, it) => {
-      gl.uniform3fv(P.u.uLo, model.lo); gl.uniform1f(P.u.uScale, model.scale); gl.uniform3fv(P.u.uPivot, it.pivot || [0, 0, 0]);
+      const own = it.model || model; gl.uniform3fv(P.u.uLo, own.lo); gl.uniform1f(P.u.uScale, own.scale); gl.uniform3fv(P.u.uPivot, it.pivot || [0, 0, 0]);
       gl.uniform3fv(P.u.uPos, it.pos || [0, 0, 0]); const c = Math.cos(it.ang || 0), n = Math.sin(it.ang || 0); gl.uniformMatrix3fv(P.u.uTurn, false, it.turn || [c, n, 0, -n, c, 0, 0, 0, 1]); gl.uniform1f(P.u.uTall, it.tall ?? 1);
     };
     let P = this.P.depth; gl.useProgram(P.p); gl.uniform4fv(P.u.uClip, clip); gl.viewport(0, 0, this.size, this.size);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, null);
     [key, top].forEach((m, i) => {
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.maps[i].f); gl.clear(gl.DEPTH_BUFFER_BIT); gl.uniformMatrix4fv(P.u.uVP, false, m);
-      for (const it of s.items) { const q = model.parts[it.id]; put(P, it); gl.bindVertexArray(q.va); gl.drawElements(gl.TRIANGLES, q.ni, q.type, 0); }
+      for (const it of s.items) { const q = (it.model || model).parts[it.id]; put(P, it); gl.bindVertexArray(q.va); gl.drawElements(gl.TRIANGLES, q.ni, q.type, 0); }
     });
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h); gl.clearColor(...s.bg, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
     this.maps.forEach((m, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, m.t); });
     const shade = P => { gl.uniform1i(P.u.uKeyMap, 0); gl.uniform1i(P.u.uTopMap, 1); gl.uniformMatrix4fv(P.u.uKey, false, key); gl.uniformMatrix4fv(P.u.uTop, false, top); gl.uniformMatrix4fv(P.u.uVP, false, vp); };
     P = s.clip ? this.P.cut : this.P.surf; gl.useProgram(P.p); shade(P); gl.uniform3fv(P.u.uEye, eye); gl.uniform3fv(P.u.uBg, s.bg); gl.uniform1f(P.u.uLayer, s.layer || 0); gl.uniform1i(P.u.uPic, 2); gl.uniform4f(P.u.uPool, mid[0], mid[1], 0, s.radius); if (s.clip) gl.uniform4fv(P.u.uClip, clip);
-    for (const it of s.items) { const q = model.parts[it.id]; put(P, it); gl.uniform3fv(P.u.uCol, it.col); gl.uniform1f(P.u.uGloss, it.gloss ?? .5); gl.uniform1f(P.u.uShow, it.pic ? it.show : -1); if (it.pic) { gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, it.pic); gl.uniform4fv(P.u.uFrame, it.frame); } gl.bindVertexArray(q.va); gl.drawElements(gl.TRIANGLES, q.ni, q.type, 0); }
+    for (const it of s.items) { const q = (it.model || model).parts[it.id]; put(P, it); gl.uniform3fv(P.u.uCol, it.col); gl.uniform1f(P.u.uGloss, it.gloss ?? .5); gl.uniform1f(P.u.uShow, it.pic ? it.show : -1); if (it.pic) { gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, it.pic); gl.uniform4fv(P.u.uFrame, it.frame); } gl.bindVertexArray(q.va); gl.drawElements(gl.TRIANGLES, q.ni, q.type, 0); }
     if (s.clip) for (const it of s.items) {
-      const q = model.parts[it.id]; P = this.P.depth; gl.useProgram(P.p); gl.uniformMatrix4fv(P.u.uVP, false, vp); gl.uniform4fv(P.u.uClip, clip); put(P, it);
+      const q = (it.model || model).parts[it.id]; P = this.P.depth; gl.useProgram(P.p); gl.uniformMatrix4fv(P.u.uVP, false, vp); gl.uniform4fv(P.u.uClip, clip); put(P, it);
       gl.enable(gl.STENCIL_TEST); gl.colorMask(false, false, false, false); gl.depthMask(false); gl.disable(gl.DEPTH_TEST); gl.stencilFunc(gl.ALWAYS, 0, 255);
       gl.stencilOpSeparate(gl.BACK, gl.KEEP, gl.KEEP, gl.INCR_WRAP); gl.stencilOpSeparate(gl.FRONT, gl.KEEP, gl.KEEP, gl.DECR_WRAP);
       gl.bindVertexArray(q.va); gl.drawElements(gl.TRIANGLES, q.ni, q.type, 0);
@@ -183,7 +183,7 @@ class View {
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
     for (const g of s.ghost ? [0, 1] : [0]) {
       gl.uniform1f(P.u.uGhost, g); if (g) gl.disable(gl.DEPTH_TEST);
-      for (const it of s.items) { const q = model.parts[it.id]; put(P, it); gl.uniform4fv(P.u.uInk, g ? [...(s.ghostInk || [0, 0, 0]), s.ghost] : it.ink || [0, 0, 0, .6]); gl.bindVertexArray(q.ea); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, q.ne); }
+      for (const it of s.items) { const q = (it.model || model).parts[it.id]; put(P, it); gl.uniform4fv(P.u.uInk, g ? [...(s.ghostInk || [0, 0, 0]), s.ghost] : it.ink || [0, 0, 0, .6]); gl.bindVertexArray(q.ea); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, q.ne); }
     }
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.disable(gl.BLEND); gl.bindVertexArray(null);
   }
