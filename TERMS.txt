@@ -9,7 +9,7 @@ Terms
    excluded stay untouched.
 4. Please do not sell the program or pass on changed copies of it. Share the official download page instead. This does
    not limit the rights you have under the licences of the open-source components (see THIRD-PARTY.txt).
-5. Later versions may cost money. This beta version stays free.
+5. This version is free and stays free.
 
 Privacy
 1. Solidry has no user accounts, no advertising and no usage tracking. Your models stay on your computer.
@@ -18,7 +18,8 @@ Privacy
 3. The AI chat is optional. If you sign in and use it, your messages, the sizes of your model and, with some models,
    pictures of it are sent to the service you choose (OpenRouter and the AI company behind the model, or GitHub Copilot).
    Their own terms and privacy rules apply. The makers of Solidry do not receive any of it.
-4. Bug reports: nothing is sent by itself. You see the text and decide whether to post it on our Discord server, where
-   other people can read it.
+4. Bug reports: nothing is sent by itself. If you press Send, the text you see, the contact you may have typed, and the
+   picture of your model and the project itself if they are ticked, go through Cloudflare to a closed room of our Discord server that only
+   the makers of Solidry can read. They are used only to find and fix the fault. Ask on Discord if you want yours deleted.
 
 Questions: https://discord.gg/2KPcu8QmKd
